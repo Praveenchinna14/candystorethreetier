@@ -1,4 +1,3 @@
-
 pipeline {
     agent any
 
@@ -12,7 +11,7 @@ pipeline {
     }
 
     stages {
-        stage('Verify checkout') {
+        stage('checkout') {
             steps {
                 sh '''
                     set -eu
@@ -32,9 +31,8 @@ pipeline {
             }
         }
 
-        stage('Load deployment environment') {
+        stage('environment cred') {
             steps {
-                // Jenkins credential: Secret file, ID: .env
                 withCredentials([
                     file(credentialsId: '.env', variable: 'ENV_FILE')
                 ]) {
@@ -49,7 +47,7 @@ pipeline {
             }
         }
 
-        stage('Validate Compose') {
+        stage('docker Compose') {
             steps {
                 sh '''
                     set -eu
@@ -67,7 +65,7 @@ pipeline {
             }
         }
 
-        stage('Start database and wait') {
+        stage('DB setup') {
             steps {
                 sh '''
                     set -eu
@@ -105,7 +103,7 @@ pipeline {
             }
         }
 
-        stage('Database migrations') {
+        stage('make migrations') {
             steps {
                 sh '''
                     set -eu
