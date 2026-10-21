@@ -103,7 +103,7 @@ pipeline {
             }
         }
 
-        stage('make migrations') {
+        stage('make migrations backend') {
             steps {
                 sh '''
                     set -eu
@@ -122,7 +122,7 @@ pipeline {
             }
         }
 
-        stage('Smoke test') {
+        stage('frontend') {
             steps {
                 sh '''
                     python3 - <<'PY'
